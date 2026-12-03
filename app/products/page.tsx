@@ -1,5 +1,7 @@
 import ProductCard from "../components/ProductCard";
 
+export const dynamic = "force-dynamic";
+
 type Product = {
   id: number;
   name: string;
@@ -7,12 +9,18 @@ type Product = {
 };
 
 async function getProducts(): Promise<Product[]> {
+  const port = process.env.PORT || "3000";
+
   const response = await fetch(
-    "http://localhost:3000/api/products",
+    `http://127.0.0.1:${port}/api/products`,
     {
       cache: "no-store"
     }
   );
+
+  if (!response.ok) {
+    throw new Error("Ошибка получения товаров");
+  }
 
   return response.json();
 }

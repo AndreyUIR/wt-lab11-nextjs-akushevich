@@ -22,6 +22,12 @@ export default function Home() {
               Товары
             </Link>
           </li>
+
+          <li>
+            <Link href="/contacts">
+              Контакты
+            </Link>
+          </li>
         </ul>
       </nav>
     </main>
